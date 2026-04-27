@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shooka Rabar — Mentor and career coach for young women in engineering, resources, and energy. Based in Perth, Western Australia.">
+  <title>Shooka Rabar — Mentor &amp; Career Coach</title>
+
+  <!-- Google Fonts: Playfair Display for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       All colours, fonts, and spacing values in one place.
+       Edit here to retheme the whole site.
+    ============================================================ */
+    :root {
+      --navy:        #0d1b2a;
+      --navy-mid:    #1a2f45;
+      --navy-light:  #243b55;
+      --gold:        #c9a253;
+      --gold-light:  #ddb96e;
+      --gold-dark:   #a8832e;
+      --white:       #ffffff;
+      --off-white:   #f7f5f0;
+      --text-dark:   #0d1b2a;
+      --text-mid:    #4a5568;
+      --text-light:  #718096;
+      --border:      #e2d9c5;
+
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+      --max-width:        1160px;
+      --section-pad:      100px 24px;
+      --section-pad-sm:   64px 20px;
+      --radius:           8px;
+      --transition:       0.3s ease;
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img   { max-width: 100%; display: block; }
+    a     { text-decoration: none; color: inherit; }
+    ul    { list-style: none; }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Section label (small gold caps above headings) */
+    .label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* Main section headings */
+    .heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .heading--light { color: var(--white); }
+
+    /* ============================================================
+       SCROLL-REVEAL ANIMATION
+       JS adds .visible when element enters viewport.
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible              { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: 0.10s; }
+    .reveal.d2 { transition-delay: 0.20s; }
+    .reveal.d3 { transition-delay: 0.30s; }
+    .reveal.d4 { transition-delay: 0.40s; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn--primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 15px 30px;
+    }
+    .btn--primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,162,83,0.35);
+    }
+    .btn--ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      padding: 0;
+      font-weight: 500;
+      border-radius: 0;
+    }
+    .btn--ghost:hover { color: var(--gold); }
+    .btn--ghost svg   { transition: transform var(--transition); }
+    .btn--ghost:hover svg { transform: translateX(4px); }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 900;
+      padding: 22px 24px;
+      transition: background-color 0.4s, padding 0.4s, box-shadow 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(13,27,42,0.96);
+      padding: 14px 24px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+    }
+    .nav__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .nav__logo span { color: var(--gold); }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .nav__links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+    .nav__links a:hover { color: var(--gold); }
+
+    /* Gold pill CTA in nav */
+    .nav__links .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 9px 20px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav__links .nav-cta:hover {
+      background: var(--gold-light);
+      color: var(--navy);
+    }
+
+    /* Mobile hamburger */
+    .nav__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      position: relative;
+      z-index: 1001;
+    }
+    .nav__toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__toggle.open span:nth-child(2) { opacity: 0; }
+    .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    /* Subtle radial glow behind photo side */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 72% 50%, rgba(201,162,83,0.09) 0%, transparent 55%),
+        radial-gradient(ellipse at 18% 85%, rgba(36,59,85,0.55) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Faint grid texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 130px 24px 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero__headline {
+      font-family: var(--font-heading);
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+    .hero__headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero__sub {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: rgba(255,255,255,0.68);
+      max-width: 480px;
+      margin-bottom: 38px;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    /* Photo column */
+    .hero__photo { position: relative; }
+
+    .hero__frame {
+      position: relative;
+      max-width: 420px;
+      margin-left: auto;
+    }
+
+    /* Decorative border offset behind photo */
+    .hero__frame::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 58%;
+      height: 58%;
+      border: 1px solid rgba(201,162,83,0.28);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Photo placeholder — swap for <img> when headshot is ready */
+    .hero__placeholder {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(145deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero__placeholder::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(to top, rgba(13,27,42,0.45), transparent);
+    }
+    .hero__placeholder p {
+      position: relative;
+      z-index: 1;
+      padding: 28px;
+      text-align: center;
+      color: rgba(255,255,255,0.22);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Floating stat badges */
+    .hero__badge {
+      position: absolute;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 13px 17px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+    }
+    .hero__badge-num {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .hero__badge-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .hero__badge--bl { bottom: 56px; left: -22px; }
+    .hero__badge--tr { top: 44px;   right: -18px; }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about {
+      padding: var(--section-pad);
+      background: var(--off-white);
+    }
+    .about__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    /* About photo placeholder */
+    .about__photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+    .about__photo::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gold);
+    }
+
+    .about__content .heading { margin-bottom: 26px; }
+
+    .about__body {
+      color: var(--text-mid);
+      line-height: 1.85;
+    }
+    .about__body p         { margin-bottom: 17px; }
+    .about__body p:last-child { margin-bottom: 0; }
+    .about__body strong    { color: var(--navy); font-weight: 600; }
+
+    /* Four stat tiles */
+    .about__stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .stat-tile {
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+      border-radius: 0 4px 4px 0;
+    }
+    .stat-tile__val {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-tile__label {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    .services {
+      padding: var(--section-pad);
+      background: var(--navy);
+    }
+    .services__header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 60px;
+    }
+    .services__header .heading { margin-bottom: 14px; }
+    .services__sub {
+      color: rgba(255,255,255,0.56);
+      font-size: 0.97rem;
+      line-height: 1.7;
+    }
+
+    .services__grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 38px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    /* Animated gold underline on hover */
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(201,162,83,0.3);
+      transform: translateY(-4px);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-card__icon {
+      width: 46px; height: 46px;
+      background: rgba(201,162,83,0.14);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .service-card__icon svg {
+      width: 21px; height: 21px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .service-card__name {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 13px;
+    }
+    .service-card__desc {
+      color: rgba(255,255,255,0.58);
+      font-size: 0.88rem;
+      line-height: 1.78;
+    }
+    .service-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+      color: var(--gold);
+      font-size: 0.83rem;
+      font-weight: 500;
+      transition: gap var(--transition);
+    }
+    .service-card__link:hover { gap: 10px; }
+
+    /* ============================================================
+       WHY SHOOKA SECTION
+    ============================================================ */
+    .why {
+      padding: var(--section-pad);
+      background: var(--white);
+    }
+    .why__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why__content .heading  { margin-bottom: 14px; }
+    .why__intro {
+      color: var(--text-mid);
+      font-size: 0.97rem;
+      line-height: 1.78;
+      margin-bottom: 36px;
+    }
+
+    .why__points { display: flex; flex-direction: column; gap: 22px; }
+
+    .why-point {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .why-point__icon {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .why-point__icon svg {
+      width: 17px; height: 17px;
+      stroke: var(--navy);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .why-point__title {
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .why-point__text {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.72;
+    }
+
+    /* Pull-quote card on the right */
+    .why__quote {
+      position: relative;
+    }
+    .why__quote::before {
+      content: '';
+      position: absolute;
+      bottom: -16px; right: -16px;
+      width: 50%; height: 50%;
+      border: 1px solid rgba(201,162,83,0.2);
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
+    .why__quote-card {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 46px 38px;
+      position: relative;
+    }
+    .why__quote-mark {
+      font-family: var(--font-heading);
+      font-size: 7rem;
+      line-height: 0.55;
+      color: var(--gold);
+      opacity: 0.2;
+      position: absolute;
+      top: 22px; left: 30px;
+      user-select: none;
+      pointer-events: none;
+    }
+    .why__quote-text {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.62;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 26px;
+    }
+    .why__quote-author {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .why__quote-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--navy-light);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .why__quote-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--white);
+    }
+    .why__quote-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       TESTIMONIALS SECTION
+    ============================================================ */
+    .testimonials {
+      padding: var(--section-pad);
+      background: var(--off-white);
+    }
+    .testimonials__header {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 58px;
+    }
+    .testimonials__header .heading { margin-bottom: 10px; }
+    .testimonials__header p {
+      color: var(--text-mid);
+      font-size: 0.93rem;
+    }
+
+    .testimonials__grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .t-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 34px 30px;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.06);
+    }
+    .t-card__stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+    .t-card__stars svg {
+      width: 15px; height: 15px;
+      fill: var(--gold);
+    }
+    .t-card__quote {
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.82;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+    }
+    .t-card__author {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .t-card__avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .t-card__name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+    .t-card__role {
+      font-size: 0.76rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    .contact {
+      padding: var(--section-pad);
+      background: var(--navy);
+    }
+    .contact__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact__content .heading { margin-bottom: 18px; }
+    .contact__intro {
+      color: rgba(255,255,255,0.6);
+      line-height: 1.78;
+      margin-bottom: 38px;
+    }
+
+    .contact__details {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .contact__detail {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: rgba(255,255,255,0.68);
+      font-size: 0.88rem;
+    }
+    .contact__detail-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(201,162,83,0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact__detail-icon svg {
+      width: 15px; height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Form panel */
+    .contact__form-wrap {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 38px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 7px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 4px;
+      padding: 13px 15px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(255,255,255,0.22); }
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.08);
+    }
+    .form-input.error,
+    .form-textarea.error { border-color: #e05252; }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 126px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+    .form-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.27);
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+    }
+    .form-success__icon {
+      width: 52px; height: 52px;
+      background: rgba(201,162,83,0.14);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .form-success__icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .form-success h3 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--white);
+      margin-bottom: 9px;
+    }
+    .form-success p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: #07111d;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer__inner { max-width: var(--max-width); margin: 0 auto; }
+    .footer__logo {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .footer__logo span { color: var(--gold); }
+    .footer__tagline {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.32);
+      margin-bottom: 22px;
+    }
+    .footer__nav {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .footer__nav a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.38);
+      transition: color var(--transition);
+    }
+    .footer__nav a:hover { color: var(--gold); }
+    .footer__line {
+      width: 36px; height: 1px;
+      background: var(--gold);
+      opacity: 0.28;
+      margin: 0 auto 22px;
+    }
+    .footer__copy {
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.18);
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLET  (≤ 960px)
+    ============================================================ */
+    @media (max-width: 960px) {
+      :root { --section-pad: 80px 24px; }
+
+      .hero__inner {
+        grid-template-columns: 1fr;
+        padding-top: 140px;
+        gap: 56px;
+      }
+      .hero__frame { max-width: 360px; margin: 0 auto; }
+      .hero__badge--bl { left: 0; }
+      .hero__badge--tr { right: 0; }
+
+      .about__inner,
+      .why__inner,
+      .contact__inner { grid-template-columns: 1fr; gap: 48px; }
+
+      .about__photo { aspect-ratio: 16 / 9; max-height: 320px; }
+
+      .services__grid,
+      .testimonials__grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+      .why__quote::before { display: none; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE  (≤ 640px)
+    ============================================================ */
+    @media (max-width: 640px) {
+      :root { --section-pad: var(--section-pad-sm); }
+
+      /* Mobile nav — fullscreen overlay */
+      .nav__links {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--navy);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        z-index: 999;
+      }
+      .nav__links.open { display: flex; }
+      .nav__links a    { font-size: 1.1rem; }
+      .nav__toggle     { display: flex; }
+
+      /* Centre hero text on mobile */
+      .hero__content { text-align: center; }
+      .hero__eyebrow { justify-content: center; }
+      .hero__sub     { margin: 0 auto 38px; }
+      .hero__actions { justify-content: center; }
+
+      /* Stack stat badges below photo on mobile */
+      .hero__badge--bl,
+      .hero__badge--tr { position: static; }
+      .hero__badges-row {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+
+      .about__stats  { grid-template-columns: 1fr; }
+      .contact__form-wrap { padding: 24px 18px; }
+      .services__grid,
+      .testimonials__grid { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       Fixed at top; gains a dark background once user scrolls.
+       Mobile: collapses to hamburger icon.
+  ============================================================ -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+
+      <a href="#home" class="nav__logo">Shooka <span>Rabar</span></a>
+
+      <!-- Hamburger button (mobile only) -->
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Desktop + mobile overlay links -->
+      <ul class="nav__links" id="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Shooka</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact" class="nav-cta">Book a Call</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       Powerful headline + sub-copy + CTA. Photo column on the right
+       with two floating stat badges.
+  ============================================================ -->
+  <section class="hero" id="home" aria-labelledby="hero-headline">
+    <div class="hero__inner">
+
+      <!-- Text content -->
+      <div class="hero__content">
+        <p class="hero__eyebrow">Mentor &amp; Career Coach — Perth, WA</p>
+
+        <h1 class="hero__headline" id="hero-headline">
+          She built her career<br>
+          <em>against all odds.</em><br>
+          Now she's here<br>
+          for yours.
+        </h1>
+
+        <p class="hero__sub">
+          Shooka Rabar is a senior engineer in Western Australia's oil and gas industry —
+          an Iranian immigrant who rebuilt her career from scratch in a new country, a new
+          culture, and a new language. She coaches young women navigating male-dominated
+          industries, because she has lived it herself.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">Book a Discovery Call</a>
+          <a href="#about" class="btn btn--ghost">
+            Her story
+            <!-- Arrow right -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Photo + badges -->
+      <div class="hero__photo">
+        <div class="hero__frame">
+
+          <!--
+            PHOTO PLACEHOLDER
+            Replace this <div> with an <img> tag once Shooka's headshot is available:
+            <img src="shooka-headshot.jpg" alt="Shooka Rabar" width="420" height="560">
+          -->
+          <div class="hero__placeholder" aria-label="Shooka Rabar — headshot coming soon">
+            <p>Professional<br>headshot</p>
+          </div>
+
+          <!-- Floating badge: bottom-left -->
+          <div class="hero__badge hero__badge--bl">
+            <div class="hero__badge-num">Top 1%</div>
+            <div class="hero__badge-label">Youngest at her<br>level in WA oil &amp; gas</div>
+          </div>
+
+          <!-- Floating badge: top-right -->
+          <div class="hero__badge hero__badge--tr">
+            <div class="hero__badge-num">10+</div>
+            <div class="hero__badge-label">Years in WA<br>resources sector</div>
+          </div>
+
+        </div>
+
+        <!-- Mobile: badges shown in a row below the photo -->
+        <div class="hero__badges-row" aria-hidden="true">
+          <div class="hero__badge">
+            <div class="hero__badge-num">Top 1%</div>
+            <div class="hero__badge-label">Youngest at her level in WA</div>
+          </div>
+          <div class="hero__badge">
+            <div class="hero__badge-num">10+</div>
+            <div class="hero__badge-label">Years in WA resources</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+       Shooka's story — where she came from and why she coaches.
+       Left: photo. Right: copy + four stat tiles.
+  ============================================================ -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="about__inner">
+
+      <!-- Photo placeholder -->
+      <div class="reveal">
+        <!--
+          Replace with:
+          <img src="shooka-about.jpg" alt="Shooka Rabar at work" class="about__photo" width="480" height="600">
+        -->
+        <div class="about__photo" aria-label="Photo placeholder — about section">
+          Photo coming soon
+        </div>
+      </div>
+
+      <!-- Story text -->
+      <div class="about__content reveal d2">
+        <span class="label">Her Story</span>
+        <h2 class="heading" id="about-heading">From a new country<br>to the top of her field</h2>
+
+        <div class="about__body">
+          <p>
+            Shooka Rabar arrived in Australia in her mid-twenties with a career to rebuild,
+            a culture to navigate, and a language to master — simultaneously. She had no
+            established network, no safety net, and no mentor who understood the compounding
+            weight she was carrying.
+          </p>
+          <p>
+            She built one anyway. Through hard work, sharp instincts, and a refusal to accept
+            that the obstacles in front of her were permanent, Shooka carved a path into the
+            Western Australian oil and gas industry — one of the most demanding and
+            male-dominated sectors in the country.
+          </p>
+          <p>
+            Today she is <strong>one of the youngest people in Australia</strong> to have
+            reached her senior position, and <strong>among the very few women her age</strong>
+            to achieve this level of success in the resources sector. She did it while carrying
+            barriers most of her colleagues will never face.
+          </p>
+          <p>
+            She coaches because she knows what it feels like to sit in a room and doubt
+            whether you belong. And she knows — from lived experience — that you do.
+          </p>
+        </div>
+
+        <!-- Stat tiles -->
+        <div class="about__stats">
+          <div class="stat-tile reveal d1">
+            <div class="stat-tile__val">WA</div>
+            <div class="stat-tile__label">Oil &amp; Gas<br>Senior Engineer</div>
+          </div>
+          <div class="stat-tile reveal d2">
+            <div class="stat-tile__val">Rare</div>
+            <div class="stat-tile__label">One of WA's very few<br>women at this level</div>
+          </div>
+          <div class="stat-tile reveal d3">
+            <div class="stat-tile__val">AU</div>
+            <div class="stat-tile__label">Australian citizen,<br>proud and rooted</div>
+          </div>
+          <div class="stat-tile reveal d4">
+            <div class="stat-tile__val">Now</div>
+            <div class="stat-tile__label">Giving back to<br>the next generation</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES SECTION
+       Three offering cards on a dark navy background.
+  ============================================================ -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+
+      <div class="services__header reveal">
+        <span class="label">What She Offers</span>
+        <h2 class="heading heading--light" id="services-heading">
+          Support that meets you<br>where you are
+        </h2>
+        <p class="services__sub">
+          Whether you're just starting out, stuck in the middle, or ready to
+          make a bold move — there's a way to work with Shooka.
+        </p>
+      </div>
+
+      <div class="services__grid">
+
+        <!-- Card 1 — One-on-One Mentoring -->
+        <div class="service-card reveal d1">
+          <div class="service-card__icon" aria-hidden="true">
+            <!-- Person silhouette -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3 class="service-card__name">One-on-One Mentoring</h3>
+          <p class="service-card__desc">
+            A focused, ongoing relationship built entirely around you. Together
+            you'll work through the real stuff — confidence, strategy, workplace
+            politics, and the long game. No generic advice. No scripts. Just
+            honest guidance from someone who has genuinely been there.
+          </p>
+          <a href="#contact" class="service-card__link" aria-label="Enquire about one-on-one mentoring">
+            Enquire →
+          </a>
+        </div>
+
+        <!-- Card 2 — Career Coaching Sessions -->
+        <div class="service-card reveal d2">
+          <div class="service-card__icon" aria-hidden="true">
+            <!-- Target / compass pin -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="3"/>
+              <line x1="12" y1="2" x2="12" y2="5"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="5" y2="12"/>
+              <line x1="19" y1="12" x2="22" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="service-card__name">Career Coaching Sessions</h3>
+          <p class="service-card__desc">
+            For a specific moment: a job application, a promotion conversation,
+            a setback you're not sure how to navigate. Structured, practical
+            sessions that cut through noise. You'll leave with clarity and a
+            clear next step — not more things to think about.
+          </p>
+          <a href="#contact" class="service-card__link" aria-label="Enquire about career coaching sessions">
+            Enquire →
+          </a>
+        </div>
+
+        <!-- Card 3 — Group Workshops -->
+        <div class="service-card reveal d3">
+          <div class="service-card__icon" aria-hidden="true">
+            <!-- Three people / group -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="service-card__name">Group Workshops</h3>
+          <p class="service-card__desc">
+            Small, intentional workshops for women in engineering, resources,
+            and energy. Practical skills, honest conversation, and a room of
+            people who understand. Topics cover resilience, navigating
+            workplace culture, and building a career that lasts.
+          </p>
+          <a href="#contact" class="service-card__link" aria-label="Enquire about group workshops">
+            Enquire →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHY SHOOKA SECTION
+       Four punchy differentiators on the left; a bold pull quote
+       on the right.
+  ============================================================ -->
+  <section class="why" id="why" aria-labelledby="why-heading">
+    <div class="why__inner">
+
+      <!-- Left: differentiators -->
+      <div class="why__content">
+        <span class="label reveal">Her Difference</span>
+        <h2 class="heading reveal d1" id="why-heading">
+          Not a generic coach.<br>Someone who has been there.
+        </h2>
+        <p class="why__intro reveal d2">
+          There's no shortage of business coaches. What's rare is someone who has
+          navigated the same rooms, the same doubts, and the same compounding
+          disadvantages — and come out the other side at the top of her industry.
+        </p>
+
+        <div class="why__points">
+
+          <div class="why-point reveal d1">
+            <div class="why-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p class="why-point__title">Lived experience, not theory</p>
+              <p class="why-point__text">
+                Shooka didn't study what it's like to be a woman in a male-dominated
+                industry. She lived it. Her advice comes from real situations, real
+                setbacks, and real wins.
+              </p>
+            </div>
+          </div>
+
+          <div class="why-point reveal d2">
+            <div class="why-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p class="why-point__title">Immigrant perspective — no sugar-coating</p>
+              <p class="why-point__text">
+                She rebuilt her entire career in a new country with a new language and
+                culture. She understands compounding barriers, and she knows they are
+                not permanent.
+              </p>
+            </div>
+          </div>
+
+          <div class="why-point reveal d3">
+            <div class="why-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p class="why-point__title">Industry-specific, not generic</p>
+              <p class="why-point__text">
+                She works in engineering, resources, and energy — the same industries
+                her clients are in. The culture, the politics, the unwritten rules.
+                She knows them from the inside.
+              </p>
+            </div>
+          </div>
+
+          <div class="why-point reveal d4">
+            <div class="why-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p class="why-point__title">She speaks to you as an equal</p>
+              <p class="why-point__text">
+                No condescension. No inspiration-poster language. Shooka treats her
+                clients as capable, intelligent women who need clear-eyed perspective —
+                not a cheerleader.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: pull quote -->
+      <div class="why__quote reveal d2">
+        <div class="why__quote-card">
+          <div class="why__quote-mark" aria-hidden="true">"</div>
+          <p class="why__quote-text">
+            "I didn't have anyone who looked like me or had walked my path.
+            I want to be that person for someone else — not because it's a nice
+            thing to do, but because it changes the entire trajectory of a career."
+          </p>
+          <div class="why__quote-author">
+            <div class="why__quote-avatar" aria-label="Shooka Rabar initials">SR</div>
+            <div>
+              <p class="why__quote-name">Shooka Rabar</p>
+              <p class="why__quote-role">Senior Engineer, WA Oil &amp; Gas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS SECTION
+       Three realistic placeholder testimonials.
+       Replace with real quotes once mentees provide them.
+  ============================================================ -->
+  <section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+
+      <div class="testimonials__header reveal">
+        <span class="label">What They Say</span>
+        <h2 class="heading" id="testimonials-heading">From the women she's worked with</h2>
+        <p>Real words from real people. No gloss, no spin.</p>
+      </div>
+
+      <div class="testimonials__grid">
+
+        <!-- Testimonial 1 -->
+        <div class="t-card reveal d1">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <!-- Five filled stars -->
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="t-card__quote">
+            "I was six months into my first graduate role and genuinely considering
+            leaving. Shooka didn't tell me to just push through — she helped me
+            understand the dynamics I was navigating and gave me an actual plan.
+            A year later, I've just been promoted. I would not have stayed without
+            that conversation."
+          </p>
+          <div class="t-card__author">
+            <div class="t-card__avatar" aria-hidden="true">AP</div>
+            <div>
+              <p class="t-card__name">Amara P.</p>
+              <p class="t-card__role">Graduate Process Engineer, Perth</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="t-card reveal d2">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="t-card__quote">
+            "What stood out was that Shooka didn't give me a framework or a
+            template. She gave me perspective — the kind that only comes from
+            someone who has genuinely been in those rooms. As an immigrant woman
+            in resources, I'd never spoken to anyone who understood both dimensions
+            at once. It was the first time I felt truly seen in a professional context."
+          </p>
+          <div class="t-card__author">
+            <div class="t-card__avatar" aria-hidden="true">LM</div>
+            <div>
+              <p class="t-card__name">Linh M.</p>
+              <p class="t-card__role">Mining Engineer, Pilbara region</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="t-card reveal d3">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="t-card__quote">
+            "I came to Shooka before a salary negotiation I had been putting off
+            for two years. In one session she completely reframed how I thought
+            about my own value. I went in, asked for the number, and got it.
+            The ROI on that single conversation is genuinely hard to overstate."
+          </p>
+          <div class="t-card__author">
+            <div class="t-card__avatar" aria-hidden="true">SK</div>
+            <div>
+              <p class="t-card__name">Sophie K.</p>
+              <p class="t-card__role">Structural Engineer, mid-tier consultancy</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+       Left: context copy + contact details.
+       Right: enquiry form with client-side validation.
+  ============================================================ -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact__inner">
+
+      <!-- Left: context -->
+      <div class="contact__content reveal">
+        <span class="label">Get in Touch</span>
+        <h2 class="heading heading--light" id="contact-heading">
+          Ready to take<br>the next step?
+        </h2>
+        <p class="contact__intro">
+          Book a free discovery call to find out if working together is the right
+          fit. No commitment, no pitch — just an honest conversation about where
+          you are and where you want to be.
+        </p>
+
+        <div class="contact__details">
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <!-- Location pin -->
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <span>Perth, Western Australia</span>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <!-- Globe -->
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <span>Online sessions available Australia-wide</span>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <!-- Clock -->
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <span>Typically responds within 48 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact__form-wrap reveal d2">
+
+        <form id="contact-form" novalidate aria-label="Enquiry form">
+
+          <div class="form-group">
+            <label class="form-label" for="name">Your Name</label>
+            <input class="form-input" type="text" id="name" name="name"
+                   placeholder="First and last name" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" name="email"
+                   placeholder="your@email.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Your Message</label>
+            <textarea class="form-textarea" id="message" name="message" required
+                      placeholder="Tell Shooka a little about where you're at and what you're looking for…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary form-submit">
+            Book a Discovery Call
+          </button>
+          <p class="form-note">No spam. No commitment. Just a conversation.</p>
+
+        </form>
+
+        <!--
+          SUCCESS STATE
+          Shown after form submission. Wire up a real backend
+          (e.g. Formspree, EmailJS) inside the JS below.
+        -->
+        <div class="form-success" id="form-success" role="status" aria-live="polite">
+          <div class="form-success__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Message sent.</h3>
+          <p>Shooka will be in touch within 48 hours.<br>Looking forward to connecting.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__logo">Shooka <span>Rabar</span></p>
+      <p class="footer__tagline">Mentor &amp; Career Coach — Perth, Western Australia</p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer__nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Shooka</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__line" aria-hidden="true"></div>
+      <p class="footer__copy">&copy; 2025 Shooka Rabar. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       1. Sticky nav   — dark bg once user scrolls past hero
+       2. Mobile menu  — hamburger toggles fullscreen overlay
+       3. Scroll reveal — IntersectionObserver on .reveal elements
+       4. Contact form  — validation + success state
+                          Replace the "showSuccess()" call with a
+                          real fetch() to a form backend when ready.
+  ============================================================ -->
+  <script>
+    /* 1 — STICKY NAV */
+    (function () {
+      var nav = document.getElementById('nav');
+      function onScroll() {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }());
+
+    /* 2 — MOBILE MENU */
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var links  = document.getElementById('nav-links');
+
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+
+      // Close when any link is tapped
+      links.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          links.classList.remove('open');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    }());
+
+    /* 3 — SCROLL REVEAL */
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+
+      // Graceful fallback for older browsers
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // animate once only
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+      els.forEach(function (el) { observer.observe(el); });
+    }());
+
+    /* 4 — CONTACT FORM */
+    (function () {
+      var form    = document.getElementById('contact-form');
+      var success = document.getElementById('form-success');
+      var emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var nameEl    = form.querySelector('#name');
+        var emailEl   = form.querySelector('#email');
+        var messageEl = form.querySelector('#message');
+
+        var valid = true;
+
+        // Validate name
+        if (!nameEl.value.trim()) {
+          nameEl.classList.add('error'); valid = false;
+        } else {
+          nameEl.classList.remove('error');
+        }
+
+        // Validate email format
+        if (!emailRx.test(emailEl.value.trim())) {
+          emailEl.classList.add('error'); valid = false;
+        } else {
+          emailEl.classList.remove('error');
+        }
+
+        // Validate message
+        if (!messageEl.value.trim()) {
+          messageEl.classList.add('error'); valid = false;
+        } else {
+          messageEl.classList.remove('error');
+        }
+
+        if (!valid) return;
+
+        /*
+          TO CONNECT A REAL FORM BACKEND, replace the showSuccess() call
+          below with something like:
+
+          fetch('https://formspree.io/f/YOUR_FORM_ID', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name:    nameEl.value.trim(),
+              email:   emailEl.value.trim(),
+              message: messageEl.value.trim()
+            })
+          }).then(function () { showSuccess(); });
+        */
+        showSuccess();
+      });
+
+      // Clear error state when user starts typing
+      form.querySelectorAll('.form-input, .form-textarea').forEach(function (el) {
+        el.addEventListener('input', function () {
+          el.classList.remove('error');
+        });
+      });
+
+      function showSuccess() {
+        form.style.display = 'none';
+        success.style.display = 'block';
+      }
+    }());
+  </script>
+
+</body>
+</html>
